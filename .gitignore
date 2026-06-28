@@ -1,0 +1,19 @@
+# 制作過程のバックアップHTML（公開物に含めない）
+index_v1_backup.html
+index_v2_backup.html
+index_v3_backup.html
+index_v4_backup.html
+index_v5_backup.html
+index_v6_backup.html
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# 一時・作業ファイル
+*.log
+.vscode/
+node_modules/
