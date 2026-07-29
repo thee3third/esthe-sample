@@ -511,14 +511,14 @@ section { padding: clamp(6rem, 14vh, 11rem) 0; position: relative; }
 /* ③(c) 写真プレースホルダーの静かなズーム */
 .zoom-in { overflow: hidden; }
 .js .zoom-in .ph,
-.js .zoom-in .map-ph {
+.js .zoom-in .map-frame {
   transform: scale(1.06);
   opacity: 0;
   transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease;
   will-change: transform;
 }
 .js .zoom-in.in .ph,
-.js .zoom-in.in .map-ph {
+.js .zoom-in.in .map-frame {
   transform: scale(1);
   opacity: 1;
 }
@@ -570,21 +570,47 @@ section { padding: clamp(6rem, 14vh, 11rem) 0; position: relative; }
 .dd-note { display: inline-block; margin-left: .6rem; font-size: .78rem; color: var(--ink-soft); }
 
 .access-map { width: 100%; }
-.map-ph {
+/* 地図フレーム：既存プレースホルダーの見た目（金の細枠・角の内罫・影）を踏襲 */
+.map-frame {
   width: 100%; aspect-ratio: 4 / 3;
   border: 1px solid rgba(184,160,106,.45);
-  display: grid; place-items: center; position: relative;
+  position: relative; overflow: hidden;
   background: linear-gradient(135deg, #ece4d8 0%, #ddd0bf 100%);
   box-shadow: 0 26px 54px -36px rgba(58,51,44,.55);
 }
-.map-ph::after {
+/* 角の内罫（二重枠）は地図の上に重ねる */
+.map-frame::after {
   content: ""; position: absolute; inset: 14px;
   border: 1px solid rgba(58,51,44,.14);
+  pointer-events: none; z-index: 1;
 }
-.map-ph .ph-caption {
-  font-family: var(--display); font-style: italic;
-  font-size: .92rem; letter-spacing: .1em;
-  color: rgba(58,51,44,.55);
+.map-embed {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0; display: block;
+}
+/* ※サンプル注記：既存の dd-note と同じ弱いインク色で控えめに */
+.map-note {
+  margin-top: 1rem; text-align: center;
+  font-size: .78rem; letter-spacing: .04em;
+  color: var(--ink-soft);
+}
+/* 道案内ボタン：既存の金縁ピルを踏襲（新色は足さない） */
+.map-btn {
+  display: block; width: fit-content;
+  margin: 1.4rem auto 0;
+  font-family: var(--serif); font-weight: 500;
+  font-size: .86rem; letter-spacing: .28em; text-indent: .28em;
+  color: var(--ink);
+  padding: .8rem 2.8rem;
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(184,160,106,.06));
+  transition: background .5s var(--ease), color .5s var(--ease);
+}
+.map-btn:hover {
+  background: linear-gradient(180deg, rgba(184,160,106,.22), rgba(184,160,106,.12));
+  color: var(--gold-deep);
 }
 
 /* ---------- 7. reserve (dark) ---------- */
@@ -719,7 +745,7 @@ section { padding: clamp(6rem, 14vh, 11rem) 0; position: relative; }
   .js .line .line-in,
   .js .rise-fade,
   .js .zoom-in .ph,
-  .js .zoom-in .map-ph,
+  .js .zoom-in .map-frame,
   .js [data-rise].flow-list .flow-step { transform: none !important; opacity: 1 !important; transition: none !important; }
   .js .rule-draw::before { transform: none !important; transition: none !important; }
   .hero-scroll { animation: none; }
